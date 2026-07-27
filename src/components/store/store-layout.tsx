@@ -1,6 +1,6 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Search, ShoppingBag, X, Sun, Moon } from "lucide-react";
+import { Menu, Search, ShoppingBag, X, Sun, Moon, Shield, MonitorSmartphone, Sparkles } from "lucide-react";
 import { useState, type ReactNode, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -72,6 +72,26 @@ export function StoreLayout({ children }: { children: ReactNode }) {
           </form>
 
           <div className="ml-auto flex items-center gap-1.5">
+            <div className="hidden md:flex items-center gap-2 mr-2">
+              <Button asChild variant="outline" size="sm" className="h-9 rounded-lg border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white">
+                <Link to="/landing">
+                  <Sparkles className="mr-1.5 h-4 w-4" />
+                  Conheça o SaaS
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm" className="h-9 rounded-lg border-border/60">
+                <Link to="/pdv">
+                  <MonitorSmartphone className="mr-1.5 h-4 w-4 text-muted-foreground" />
+                  PDV
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm" className="h-9 rounded-lg border-border/60">
+                <Link to="/admin">
+                  <Shield className="mr-1.5 h-4 w-4 text-muted-foreground" />
+                  Admin
+                </Link>
+              </Button>
+            </div>
             <Button
               variant="ghost"
               size="icon"
@@ -144,9 +164,29 @@ export function StoreLayout({ children }: { children: ReactNode }) {
                 </div>
                 <div className="border-t border-border/60 pt-3">
                   <p className="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    Sistema
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 px-3 pb-3">
+                    <Button asChild variant="outline" className="w-full justify-start rounded-xl">
+                      <Link to="/pdv" onClick={() => setMobileOpen(false)}>
+                        <MonitorSmartphone className="mr-2 h-4 w-4" />
+                        PDV
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline" className="w-full justify-start rounded-xl">
+                      <Link to="/admin" onClick={() => setMobileOpen(false)}>
+                        <Shield className="mr-2 h-4 w-4" />
+                        Admin
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="border-t border-border/60 pt-3">
+                  <p className="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     Categorias
                   </p>
-                  <div className="grid grid-cols-2 gap-1">
+                  <div className="grid grid-cols-2 gap-1 px-3 pb-2">
                     {categories.map((c) => (
                       <button
                         key={c.id}

@@ -13,6 +13,8 @@ import {
   LogOut,
   Sun,
   Moon,
+  CircleDollarSign,
+  MonitorSmartphone,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -25,6 +27,20 @@ const nav = [
   { to: "/admin/produtos", label: "Produtos", icon: Package },
   { to: "/admin/categorias", label: "Categorias", icon: Tags },
   { to: "/admin/pedidos", label: "Pedidos", icon: ShoppingCart },
+  { to: "/pdv", label: "Frente de Caixa (PDV)", icon: MonitorSmartphone },
+  { 
+    label: "Financeiro", 
+    icon: CircleDollarSign, 
+    prefix: "/admin/financeiro",
+    children: [
+      { to: "/admin/financeiro", label: "Visão Geral", exact: true },
+      { to: "/admin/financeiro/pagar", label: "Contas a Pagar" },
+      { to: "/admin/financeiro/receber", label: "Contas a Receber" },
+      { to: "/admin/financeiro/extrato", label: "Extrato (Caixa)" },
+      { to: "/admin/financeiro/contas", label: "Caixas e Bancos" },
+      { to: "/admin/financeiro/categorias", label: "Plano de Contas" },
+    ]
+  },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
 ];
 
@@ -52,10 +68,50 @@ export function AdminLayout() {
             </div>
           )}
         </div>
-        <nav className="flex-1 space-y-1 p-2">
+        <nav className="flex-1 space-y-1 p-2 overflow-y-auto">
           {nav.map((n) => {
-            const active = n.exact ? pathname === n.to : pathname.startsWith(n.to);
             const Icon = n.icon;
+
+            if (n.children) {
+              const active = pathname.startsWith(n.prefix);
+              return (
+                <div key={n.label} className="space-y-1">
+                  <Link
+                    to={n.prefix}
+                    className={cn(
+                      "group flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
+                      active ? "text-foreground font-medium" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    {!collapsed && <span className="truncate flex-1">{n.label}</span>}
+                  </Link>
+                  {active && !collapsed && (
+                    <div className="ml-9 space-y-1 mt-1">
+                      {n.children.map((child) => {
+                        const childActive = child.exact ? pathname === child.to : pathname.startsWith(child.to);
+                        return (
+                          <Link
+                            key={child.to}
+                            to={child.to}
+                            className={cn(
+                              "block rounded-lg px-3 py-2 text-sm transition-colors",
+                              childActive
+                                ? "bg-sidebar-primary text-sidebar-primary-foreground font-medium"
+                                : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
+                            )}
+                          >
+                            {child.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            const active = n.exact ? pathname === n.to : pathname.startsWith(n.to);
             return (
               <Link
                 key={n.to}

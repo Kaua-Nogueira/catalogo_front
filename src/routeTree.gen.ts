@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as PedidosRouteImport } from './routes/pedidos'
+import { Route as PdvRouteImport } from './routes/pdv'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LandingRouteImport } from './routes/landing'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
@@ -20,8 +22,15 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
 import { Route as AdminProdutosRouteImport } from './routes/admin.produtos'
 import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
+import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminCategoriasRouteImport } from './routes/admin.categorias'
+import { Route as AdminFinanceiroIndexRouteImport } from './routes/admin.financeiro.index'
+import { Route as AdminFinanceiroReceberRouteImport } from './routes/admin.financeiro.receber'
+import { Route as AdminFinanceiroPagarRouteImport } from './routes/admin.financeiro.pagar'
+import { Route as AdminFinanceiroExtratoRouteImport } from './routes/admin.financeiro.extrato'
+import { Route as AdminFinanceiroContasRouteImport } from './routes/admin.financeiro.contas'
+import { Route as AdminFinanceiroCategoriasRouteImport } from './routes/admin.financeiro.categorias'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -38,9 +47,19 @@ const PedidosRoute = PedidosRouteImport.update({
   path: '/pedidos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PdvRoute = PdvRouteImport.update({
+  id: '/pdv',
+  path: '/pdv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -78,6 +97,11 @@ const AdminPedidosRoute = AdminPedidosRouteImport.update({
   path: '/pedidos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
   id: '/configuracoes',
   path: '/configuracoes',
@@ -88,26 +112,68 @@ const AdminCategoriasRoute = AdminCategoriasRouteImport.update({
   path: '/categorias',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminFinanceiroIndexRoute = AdminFinanceiroIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminFinanceiroRoute,
+} as any)
+const AdminFinanceiroReceberRoute = AdminFinanceiroReceberRouteImport.update({
+  id: '/receber',
+  path: '/receber',
+  getParentRoute: () => AdminFinanceiroRoute,
+} as any)
+const AdminFinanceiroPagarRoute = AdminFinanceiroPagarRouteImport.update({
+  id: '/pagar',
+  path: '/pagar',
+  getParentRoute: () => AdminFinanceiroRoute,
+} as any)
+const AdminFinanceiroExtratoRoute = AdminFinanceiroExtratoRouteImport.update({
+  id: '/extrato',
+  path: '/extrato',
+  getParentRoute: () => AdminFinanceiroRoute,
+} as any)
+const AdminFinanceiroContasRoute = AdminFinanceiroContasRouteImport.update({
+  id: '/contas',
+  path: '/contas',
+  getParentRoute: () => AdminFinanceiroRoute,
+} as any)
+const AdminFinanceiroCategoriasRoute =
+  AdminFinanceiroCategoriasRouteImport.update({
+    id: '/categorias',
+    path: '/categorias',
+    getParentRoute: () => AdminFinanceiroRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/checkout': typeof CheckoutRoute
+  '/landing': typeof LandingRoute
   '/login': typeof LoginRoute
+  '/pdv': typeof PdvRoute
   '/pedidos': typeof PedidosRoute
   '/produtos': typeof ProdutosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/categorias': typeof AdminCategoriasRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/financeiro': typeof AdminFinanceiroRouteWithChildren
   '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/financeiro/categorias': typeof AdminFinanceiroCategoriasRoute
+  '/admin/financeiro/contas': typeof AdminFinanceiroContasRoute
+  '/admin/financeiro/extrato': typeof AdminFinanceiroExtratoRoute
+  '/admin/financeiro/pagar': typeof AdminFinanceiroPagarRoute
+  '/admin/financeiro/receber': typeof AdminFinanceiroReceberRoute
+  '/admin/financeiro/': typeof AdminFinanceiroIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/landing': typeof LandingRoute
   '/login': typeof LoginRoute
+  '/pdv': typeof PdvRoute
   '/pedidos': typeof PedidosRoute
   '/produtos': typeof ProdutosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -117,22 +183,37 @@ export interface FileRoutesByTo {
   '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/financeiro/categorias': typeof AdminFinanceiroCategoriasRoute
+  '/admin/financeiro/contas': typeof AdminFinanceiroContasRoute
+  '/admin/financeiro/extrato': typeof AdminFinanceiroExtratoRoute
+  '/admin/financeiro/pagar': typeof AdminFinanceiroPagarRoute
+  '/admin/financeiro/receber': typeof AdminFinanceiroReceberRoute
+  '/admin/financeiro': typeof AdminFinanceiroIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/checkout': typeof CheckoutRoute
+  '/landing': typeof LandingRoute
   '/login': typeof LoginRoute
+  '/pdv': typeof PdvRoute
   '/pedidos': typeof PedidosRoute
   '/produtos': typeof ProdutosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/categorias': typeof AdminCategoriasRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/financeiro': typeof AdminFinanceiroRouteWithChildren
   '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/financeiro/categorias': typeof AdminFinanceiroCategoriasRoute
+  '/admin/financeiro/contas': typeof AdminFinanceiroContasRoute
+  '/admin/financeiro/extrato': typeof AdminFinanceiroExtratoRoute
+  '/admin/financeiro/pagar': typeof AdminFinanceiroPagarRoute
+  '/admin/financeiro/receber': typeof AdminFinanceiroReceberRoute
+  '/admin/financeiro/': typeof AdminFinanceiroIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,21 +221,32 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/checkout'
+    | '/landing'
     | '/login'
+    | '/pdv'
     | '/pedidos'
     | '/produtos'
     | '/sitemap.xml'
     | '/admin/categorias'
     | '/admin/configuracoes'
+    | '/admin/financeiro'
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/produto/$id'
     | '/admin/'
+    | '/admin/financeiro/categorias'
+    | '/admin/financeiro/contas'
+    | '/admin/financeiro/extrato'
+    | '/admin/financeiro/pagar'
+    | '/admin/financeiro/receber'
+    | '/admin/financeiro/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/checkout'
+    | '/landing'
     | '/login'
+    | '/pdv'
     | '/pedidos'
     | '/produtos'
     | '/sitemap.xml'
@@ -164,28 +256,45 @@ export interface FileRouteTypes {
     | '/admin/produtos'
     | '/produto/$id'
     | '/admin'
+    | '/admin/financeiro/categorias'
+    | '/admin/financeiro/contas'
+    | '/admin/financeiro/extrato'
+    | '/admin/financeiro/pagar'
+    | '/admin/financeiro/receber'
+    | '/admin/financeiro'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/checkout'
+    | '/landing'
     | '/login'
+    | '/pdv'
     | '/pedidos'
     | '/produtos'
     | '/sitemap.xml'
     | '/admin/categorias'
     | '/admin/configuracoes'
+    | '/admin/financeiro'
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/produto/$id'
     | '/admin/'
+    | '/admin/financeiro/categorias'
+    | '/admin/financeiro/contas'
+    | '/admin/financeiro/extrato'
+    | '/admin/financeiro/pagar'
+    | '/admin/financeiro/receber'
+    | '/admin/financeiro/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
+  LandingRoute: typeof LandingRoute
   LoginRoute: typeof LoginRoute
+  PdvRoute: typeof PdvRoute
   PedidosRoute: typeof PedidosRoute
   ProdutosRoute: typeof ProdutosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -215,11 +324,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PedidosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pdv': {
+      id: '/pdv'
+      path: '/pdv'
+      fullPath: '/pdv'
+      preLoaderRoute: typeof PdvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -271,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPedidosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/financeiro': {
+      id: '/admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/admin/financeiro'
+      preLoaderRoute: typeof AdminFinanceiroRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/configuracoes': {
       id: '/admin/configuracoes'
       path: '/configuracoes'
@@ -285,12 +415,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCategoriasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/financeiro/': {
+      id: '/admin/financeiro/'
+      path: '/'
+      fullPath: '/admin/financeiro/'
+      preLoaderRoute: typeof AdminFinanceiroIndexRouteImport
+      parentRoute: typeof AdminFinanceiroRoute
+    }
+    '/admin/financeiro/receber': {
+      id: '/admin/financeiro/receber'
+      path: '/receber'
+      fullPath: '/admin/financeiro/receber'
+      preLoaderRoute: typeof AdminFinanceiroReceberRouteImport
+      parentRoute: typeof AdminFinanceiroRoute
+    }
+    '/admin/financeiro/pagar': {
+      id: '/admin/financeiro/pagar'
+      path: '/pagar'
+      fullPath: '/admin/financeiro/pagar'
+      preLoaderRoute: typeof AdminFinanceiroPagarRouteImport
+      parentRoute: typeof AdminFinanceiroRoute
+    }
+    '/admin/financeiro/extrato': {
+      id: '/admin/financeiro/extrato'
+      path: '/extrato'
+      fullPath: '/admin/financeiro/extrato'
+      preLoaderRoute: typeof AdminFinanceiroExtratoRouteImport
+      parentRoute: typeof AdminFinanceiroRoute
+    }
+    '/admin/financeiro/contas': {
+      id: '/admin/financeiro/contas'
+      path: '/contas'
+      fullPath: '/admin/financeiro/contas'
+      preLoaderRoute: typeof AdminFinanceiroContasRouteImport
+      parentRoute: typeof AdminFinanceiroRoute
+    }
+    '/admin/financeiro/categorias': {
+      id: '/admin/financeiro/categorias'
+      path: '/categorias'
+      fullPath: '/admin/financeiro/categorias'
+      preLoaderRoute: typeof AdminFinanceiroCategoriasRouteImport
+      parentRoute: typeof AdminFinanceiroRoute
+    }
   }
 }
+
+interface AdminFinanceiroRouteChildren {
+  AdminFinanceiroCategoriasRoute: typeof AdminFinanceiroCategoriasRoute
+  AdminFinanceiroContasRoute: typeof AdminFinanceiroContasRoute
+  AdminFinanceiroExtratoRoute: typeof AdminFinanceiroExtratoRoute
+  AdminFinanceiroPagarRoute: typeof AdminFinanceiroPagarRoute
+  AdminFinanceiroReceberRoute: typeof AdminFinanceiroReceberRoute
+  AdminFinanceiroIndexRoute: typeof AdminFinanceiroIndexRoute
+}
+
+const AdminFinanceiroRouteChildren: AdminFinanceiroRouteChildren = {
+  AdminFinanceiroCategoriasRoute: AdminFinanceiroCategoriasRoute,
+  AdminFinanceiroContasRoute: AdminFinanceiroContasRoute,
+  AdminFinanceiroExtratoRoute: AdminFinanceiroExtratoRoute,
+  AdminFinanceiroPagarRoute: AdminFinanceiroPagarRoute,
+  AdminFinanceiroReceberRoute: AdminFinanceiroReceberRoute,
+  AdminFinanceiroIndexRoute: AdminFinanceiroIndexRoute,
+}
+
+const AdminFinanceiroRouteWithChildren = AdminFinanceiroRoute._addFileChildren(
+  AdminFinanceiroRouteChildren,
+)
 
 interface AdminRouteChildren {
   AdminCategoriasRoute: typeof AdminCategoriasRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
+  AdminFinanceiroRoute: typeof AdminFinanceiroRouteWithChildren
   AdminPedidosRoute: typeof AdminPedidosRoute
   AdminProdutosRoute: typeof AdminProdutosRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -299,6 +494,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCategoriasRoute: AdminCategoriasRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
+  AdminFinanceiroRoute: AdminFinanceiroRouteWithChildren,
   AdminPedidosRoute: AdminPedidosRoute,
   AdminProdutosRoute: AdminProdutosRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -310,7 +506,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
+  LandingRoute: LandingRoute,
   LoginRoute: LoginRoute,
+  PdvRoute: PdvRoute,
   PedidosRoute: PedidosRoute,
   ProdutosRoute: ProdutosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

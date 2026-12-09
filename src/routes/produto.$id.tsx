@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/stores/cart";
 import { currency } from "@/lib/format";
+import { resolveAssetUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useProduct, useProducts, useCategories } from "@/hooks/useStoreData";
 
@@ -90,11 +91,7 @@ function ProductPage() {
                   )}
                 >
                   <img
-                    src={
-                      (img.path ?? img)?.startsWith("/storage")
-                        ? `http://localhost:8001${img.path ?? img}`
-                        : (img.path ?? img)
-                    }
+                    src={resolveAssetUrl(img.path ?? img)}
                     alt=""
                     className="h-full w-full object-cover"
                   />
@@ -108,11 +105,7 @@ function ProductPage() {
                   initial={{ opacity: 0, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.35 }}
-                  src={
-                    (product.images[active].path ?? product.images[active])?.startsWith("/storage")
-                      ? `http://localhost:8001${product.images[active].path ?? product.images[active]}`
-                      : (product.images[active].path ?? product.images[active])
-                  }
+                  src={resolveAssetUrl(product.images[active].path ?? product.images[active])}
                   alt={product.name}
                   className="aspect-square h-full w-full object-cover"
                 />
@@ -238,7 +231,7 @@ function ProductPage() {
               Produtos relacionados
             </h2>
             <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
-              {related.map((p, i) => (
+              {related.map((p: any, i: number) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}
             </div>

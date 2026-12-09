@@ -12,9 +12,11 @@ RUN npm ci
 # Copy source code
 COPY . .
 
-# Set build argument for Vite API URL (injected at build time)
+# Set build arguments for Vite URLs (injected at build time)
 ARG VITE_API_URL
-ENV VITE_API_URL=${VITE_API_URL:-https://catalogo-online-back.vs5wec.easypanel.host/api/v1}
+ARG VITE_APP_URL
+ENV VITE_API_URL=${VITE_API_URL:-https://api.loja.nogs.systems/api/v1}
+ENV VITE_APP_URL=${VITE_APP_URL:-https://loja.nogs.systems}
 
 # Build the project (generates .output directory)
 RUN npm run build

@@ -101,6 +101,20 @@ export const useDeleteProduct = () => {
   });
 };
 
+export const useAdjustStock = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: { type: string; quantity: number; reason: string; notes?: string } }) => {
+      const response = await api.post(`/admin/products/${id}/adjust-stock`, data);
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["adminProducts"] });
+      queryClient.invalidateQueries({ queryKey: ["storeProducts"] });
+    },
+  });
+};
+
 export const useAdminOrders = () => {
   return useQuery({
     queryKey: ["adminOrders"],

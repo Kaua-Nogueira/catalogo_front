@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/stores/cart";
 import { currency } from "@/lib/format";
+import { resolveAssetUrl } from "@/lib/api";
 import { useCreateOrder, useStoreConfig } from "@/hooks/useStoreData";
 import { toast } from "sonner";
 
@@ -397,7 +398,7 @@ function CheckoutPage() {
                   {items.map((i) => (
                     <li key={i.id} className="flex gap-3">
                       <img
-                        src={i.image?.startsWith('/storage') ? `http://localhost:8001${i.image}` : i.image}
+                        src={resolveAssetUrl(i.image)}
                         alt=""
                         className="h-14 w-14 shrink-0 rounded-xl object-cover"
                       />

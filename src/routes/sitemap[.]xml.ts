@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import axios from "axios";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+const BASE_URL = import.meta.env.VITE_APP_URL || "https://loja.nogs.systems";
 
 interface SitemapEntry {
   path: string;
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         let products = [];
         try {
           const res = await axios.get(
-            `${import.meta.env.VITE_API_URL || "http://localhost:8001/api/v1"}/store/products`,
+            `${import.meta.env.VITE_API_URL || "https://api.loja.nogs.systems/api/v1"}/store/products`,
           );
           products = res.data?.data || [];
         } catch (e) {
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/produtos", changefreq: "daily", priority: "0.9" },
-          ...products.map((p) => ({
+          ...products.map((p: any) => ({
             path: `/produto/${p.slug || p.id}`,
             changefreq: "weekly" as const,
             priority: "0.7",

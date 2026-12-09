@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useAdminSettings, useUpdateSettings } from "@/hooks/useAdminData";
+import { resolveAssetUrl } from "@/lib/api";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/configuracoes")({
@@ -165,7 +166,7 @@ function AdminConfig() {
                     <div className="grid h-16 w-16 place-items-center rounded-2xl bg-muted overflow-hidden border border-border">
                       {form.logo ? (
                         <img
-                          src={form.logo.startsWith('/storage') ? `http://localhost:8001${form.logo}` : form.logo}
+                          src={resolveAssetUrl(form.logo)}
                           alt="Logo"
                           className="h-full w-full object-cover"
                         />
@@ -285,7 +286,7 @@ function Preview({ form, hue }: { form: any; hue: number }) {
         >
           {form.logo ? (
             <img
-              src={form.logo.startsWith('/storage') ? `http://localhost:8001${form.logo}` : form.logo}
+              src={resolveAssetUrl(form.logo)}
               alt="Logo"
               className="h-8 w-8 rounded-lg object-cover"
             />

@@ -5,6 +5,7 @@ import { ShoppingBag, MessageCircle, ArrowLeft, Clock } from "lucide-react";
 import { StoreLayout } from "@/components/store/store-layout";
 import { useTrackOrders, useStoreConfig } from "@/hooks/useStoreData";
 import { currency, shortDate } from "@/lib/format";
+import { resolveAssetUrl } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -116,7 +117,7 @@ function CustomerOrdersPage() {
                       {o.items?.map((it: any) => (
                         <li key={it.id} className="py-4 first:pt-0 last:pb-0 flex gap-4">
                           <img
-                            src={it.product?.images?.[0]?.path ? `http://localhost:8001${it.product.images[0].path}` : "/placeholder.png"}
+                            src={resolveAssetUrl(it.product?.images?.[0]?.path) ?? "/placeholder.png"}
                             alt=""
                             className="h-14 w-14 rounded-xl object-cover border border-border/40 shrink-0"
                           />

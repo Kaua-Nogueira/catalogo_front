@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/admin/financeiro/receber")({
 });
 
 function ContasReceber() {
+  const queryClient = useQueryClient();
   const { data, isLoading } = useQuery({
     queryKey: ['financial-receivable'],
     queryFn: async () => {

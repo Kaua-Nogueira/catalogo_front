@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useCart, type Product } from "@/stores/cart";
 import { currency } from "@/lib/format";
+import { resolveAssetUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const badgeMeta: Record<string, { label: string; className: string }> = {
@@ -37,7 +38,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         <div className="absolute inset-0 bg-muted">
           {product.images?.[0] && (
             <img
-              src={((product.images[0] as any).path ?? product.images[0])?.startsWith('/storage') ? `http://localhost:8001${(product.images[0] as any).path ?? product.images[0]}` : ((product.images[0] as any).path ?? product.images[0])}
+              src={resolveAssetUrl((product.images[0] as any).path ?? product.images[0])}
               alt={product.name}
               className={cn(
                 "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105",
@@ -55,7 +56,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         )}
         {product.badges && product.badges.length > 0 && (
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            {product.badges.map((b) => {
+            {product.badges.map((b: string) => {
               const normalized = String(b).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
               const meta = badgeMeta[normalized] || {
                 label: b,

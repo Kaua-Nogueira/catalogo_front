@@ -187,7 +187,7 @@ export function StoreLayout({ children }: { children: ReactNode }) {
                     Categorias
                   </p>
                   <div className="grid grid-cols-2 gap-1 px-3 pb-2">
-                    {categories.map((c) => (
+                    {categories.map((c: any) => (
                       <button
                         key={c.id}
                         onClick={() => {

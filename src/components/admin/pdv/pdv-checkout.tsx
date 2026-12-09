@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useAdminProducts, useAdminCategories } from "@/hooks/useAdminData";
-import { api } from "@/lib/api";
+import { api, resolveAssetUrl } from "@/lib/api";
 import { currency } from "@/lib/format";
 import { toast } from "sonner";
 import { Search, ShoppingCart, Plus, Minus, Trash2, ArrowLeft, Coins, Landmark, CreditCard, ChevronRight, Sun, Moon, Keyboard } from "lucide-react";
@@ -65,14 +65,7 @@ export function PdvCheckout({ session, onManageSession }: PdvCheckoutProps) {
     if (!p.images || p.images.length === 0) return null;
     const image = p.images[0];
     const path = image.path || image;
-    if (!path) return null;
-    if (typeof path === "string" && path.startsWith("/storage")) {
-      const backendUrl = import.meta.env.VITE_API_URL
-        ? import.meta.env.VITE_API_URL.replace("/api/v1", "")
-        : "http://localhost:8000";
-      return `${backendUrl}${path}`;
-    }
-    return path;
+    return resolveAssetUrl(typeof path === "string" ? path : null) ?? null;
   };
 
   // Keyboard Shortcuts Listener
@@ -228,12 +221,13 @@ export function PdvCheckout({ session, onManageSession }: PdvCheckoutProps) {
 
   // Search filter using parsed query
   const searchResults = useMemo(() => {
-    const query = parsedSearch.searchQuery;
+    const query = parsedSearch.searchQuery.toLowerCase();
     if (!query) return [];
     return products.filter((p: any) => {
-      const matchesName = p.name.toLowerCase().includes(query.toLowerCase());
+      const matchesName = p.name.toLowerCase().includes(query);
       const matchesId = p.id.toString() === query;
-      return (matchesName || matchesId) && p.available;
+      const matchesBarcode = p.barcode ? p.barcode.toLowerCase() === query : false;
+      return (matchesName || matchesId || matchesBarcode) && p.available;
     });
   }, [products, parsedSearch]);
 

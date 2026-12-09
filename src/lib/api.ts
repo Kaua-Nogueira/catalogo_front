@@ -2,7 +2,16 @@ import axios from "axios";
 import { useAuth } from "@/stores/auth";
 
 // Production fallback URL
-const API_URL = import.meta.env.VITE_API_URL || "https://catalogo-online-back.vs5wec.easypanel.host/api/v1";
+export const API_URL = import.meta.env.VITE_API_URL || "https://api.loja.nogs.systems/api/v1";
+export const BACKEND_URL = API_URL.replace(/\/api\/v1\/?$/, "");
+
+export function resolveAssetUrl(path?: string | null): string | undefined {
+  if (!path) return undefined;
+  if (path.startsWith("/storage")) {
+    return `${BACKEND_URL}${path}`;
+  }
+  return path;
+}
 
 export const api = axios.create({
   baseURL: API_URL,

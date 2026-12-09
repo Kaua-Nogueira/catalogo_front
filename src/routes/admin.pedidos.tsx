@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator";
 import { useAdminOrders, useUpdateOrderStatus } from "@/hooks/useAdminData";
 import { toast } from "sonner";
 import { currency, shortDate } from "@/lib/format";
+import { resolveAssetUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import {
   Select,
@@ -288,7 +289,7 @@ function AdminPedidos() {
                         className="flex gap-3 rounded-2xl border border-border/60 p-3 bg-card"
                       >
                         <img 
-                          src={(it.product?.images?.[0]?.path)?.startsWith('/storage') ? `http://localhost:8001${it.product.images[0].path}` : (it.product?.images?.[0]?.path ?? "/placeholder.png")} 
+                          src={resolveAssetUrl(it.product?.images?.[0]?.path) ?? "/placeholder.png"} 
                           alt="" 
                           className="h-14 w-14 shrink-0 rounded-xl object-cover border border-border/40" 
                         />

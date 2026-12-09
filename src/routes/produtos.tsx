@@ -113,7 +113,7 @@ function ProdutosPage() {
           >
             Todos
           </Button>
-          {categories.map((c) => (
+          {categories.map((c: any) => (
             <Button
               key={c.id}
               variant={String(cat) === String(c.id) ? "default" : "outline"}
@@ -135,7 +135,7 @@ function ProdutosPage() {
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-            {list.map((p, i) => (
+            {list.map((p: any, i: number) => (
               <ProductCard key={p.id} product={p} index={i} />
             ))}
           </div>

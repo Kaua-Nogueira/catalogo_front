@@ -15,6 +15,7 @@ import { StoreLayout } from "@/components/store/store-layout";
 import { ProductCard } from "@/components/store/product-card";
 import { Button } from "@/components/ui/button";
 import { useProducts, useCategories } from "@/hooks/useStoreData";
+import { resolveAssetUrl } from "@/lib/api";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Cpu,
@@ -92,7 +93,7 @@ function Index() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-muted shadow-elegant md:aspect-[5/6]">
               {all[0]?.images?.[0] && (
                 <img
-                  src={(all[0].images[0].path ?? all[0].images[0])?.startsWith('/storage') ? `http://localhost:8001${all[0].images[0].path ?? all[0].images[0]}` : (all[0].images[0].path ?? all[0].images[0])}
+                  src={resolveAssetUrl(all[0].images[0].path ?? all[0].images[0])}
                   alt="Coleção em destaque"
                   className="h-full w-full object-cover"
                 />
@@ -125,7 +126,7 @@ function Index() {
           </div>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {categories.map((c, i) => {
+          {categories.map((c: any, i: number) => {
             const Icon = iconMap[c.icon] ?? Sparkles;
             return (
               <motion.div
@@ -168,7 +169,7 @@ function Index() {
           </Link>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {featured.map((p, i) => (
+          {featured.map((p: any, i: number) => (
             <ProductCard key={p.id} product={p} index={i} />
           ))}
         </div>
@@ -181,7 +182,7 @@ function Index() {
           <p className="mt-2 text-sm text-muted-foreground">Explore o catálogo completo</p>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {all.map((p, i) => (
+          {all.map((p: any, i: number) => (
             <ProductCard key={p.id} product={p} index={i} />
           ))}
         </div>

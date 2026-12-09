@@ -1,13 +1,17 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 export type Product = {
-  id: string;
+  id: string | number;
   name: string;
   price: number;
-  images: string[] | { path: string }[];
+  old_price?: number;
+  slug?: string;
+  stock?: number;
+  badges?: string[];
+  images: (string | { path: string })[];
 };
 
 export type CartItem = {
-  id: string;
+  id: string | number;
   name: string;
   price: number;
   image: string;
@@ -19,8 +23,8 @@ type CartCtx = {
   open: boolean;
   setOpen: (v: boolean) => void;
   add: (p: Product, qty?: number) => void;
-  remove: (id: string) => void;
-  setQty: (id: string, qty: number) => void;
+  remove: (id: string | number) => void;
+  setQty: (id: string | number, qty: number) => void;
   clear: () => void;
   subtotal: number;
   count: number;

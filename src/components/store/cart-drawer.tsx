@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/stores/cart";
 import { currency } from "@/lib/format";
+import { resolveAssetUrl } from "@/lib/api";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
@@ -50,7 +51,7 @@ export function CartDrawer() {
                     className="flex gap-3 rounded-2xl border border-border/60 bg-card p-3"
                   >
                     <img
-                      src={item.image?.startsWith('/storage') ? `http://localhost:8001${item.image}` : item.image}
+                      src={resolveAssetUrl(item.image)}
                       alt={item.name}
                       className="h-20 w-20 shrink-0 rounded-xl object-cover"
                     />
